@@ -1,0 +1,15 @@
+WITH pool AS (
+    SELECT id, val1, val2
+    FROM ma_table
+    WHERE /* ta condition de sélection */
+),
+correspondance(actuel_val, new_val) AS (
+    VALUES (89, 90), (199, 202)
+)
+UPDATE ma_table t
+SET val1 = c1.new_val,
+    val2 = c2.new_val
+FROM pool p
+LEFT JOIN correspondance c1 ON c1.actuel_val = p.val1
+LEFT JOIN correspondance c2 ON c2.actuel_val = p.val2
+WHERE t.id = p.id;
