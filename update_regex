@@ -1,0 +1,21 @@
+UPDATE ma_table t
+SET ma_colonne = regexp_replace(
+    t.ma_colonne,
+    '(^|[^0-9])' || m.ancienne_valeur::text || '([^0-9]|$)',
+    '\1' || m.nouvelle_valeur::text || '\2',
+    'g'
+)
+FROM mapping_puissance m
+WHERE t.ma_colonne ~ ('(^|[^0-9])' || m.ancienne_valeur::text || '([^0-9]|$)');
+
+
+-----
+
+UPDATE ma_table
+SET ma_colonne = regexp_replace(
+    ma_colonne,
+    '(^|[^0-9])400([^0-9]|$)',
+    '\1' || '500' || '\2',
+    'g'
+)
+WHERE ma_colonne ~ '(^|[^0-9])400([^0-9]|$)';
